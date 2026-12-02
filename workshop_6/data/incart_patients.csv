@@ -1,0 +1,33 @@
+patient,records,age,sex,diagnosis,split,beats,abnormal,S,V,F
+1,I01 I02,65,F,"Coronary artery disease, arterial hypertension",train,5429,573,0,573,0
+2,I03 I04 I05,59,M,Acute MI,train,6649,537,18,493,26
+3,I06 I07,80,M,Transient ischemic attack,val,5196,123,113,10,0
+4,I08,51,F,not reported,train,2129,353,2,351,0
+5,I09 I10 I11,68,M,not reported,train,8750,128,0,128,0
+6,I12 I13 I14,39,F,not reported,train,6695,303,1,300,2
+7,I15,57,M,Transient ischemic attack,val,2633,3,0,3,0
+8,I16 I17,64,M,Transient ischemic attack,test,3194,29,0,29,0
+9,I18 I19,18,F,not reported,train,5144,1271,0,1215,56
+10,I20 I21 I22,59,F,"Coronary artery disease, arterial hypertension, left ventricular hypertrophy",train,7958,712,407,303,2
+11,I23 I24,52,M,Earlier MI,test,4773,19,0,19,0
+12,I25 I26,66,F,Sinus node dysfunction,train,3221,18,9,9,0
+13,I27 I28,60,M,not reported,test,4322,724,0,724,0
+14,I29 I30 I31 I32,41,F,not reported,train,9904,2960,0,2960,0
+15,I33 I34,40,M,not reported,test,3799,1126,1125,1,0
+16,I35 I36 I37,38,F,"Coronary artery disease, arterial hypertension, left ventricular hypertrophy",test,10043,1389,0,1359,30
+17,I38 I39,60,F,"Coronary artery disease, arterial hypertension",test,4471,857,0,857,0
+18,I40 I41,66,M,Transient ischemic attack,train,4295,104,11,93,0
+19,I42 I43,19,M,not reported,train,5316,2685,0,2674,11
+20,I44 I45 I46,53,F,"Coronary artery disease, arterial hypertension, left ventricular hypertrophy",train,7077,1608,9,1596,3
+21,I47 I48,68,F,Earlier MI,test,4308,332,3,328,1
+22,I49 I50,70,M,not reported,train,5144,31,0,31,0
+23,I51 I52 I53,56,M,not reported,val,6782,2054,3,2050,1
+24,I54 I55 I56,74,M,Earlier MI,test,6232,74,28,46,0
+25,I57 I58,45,F,"Coronary artery disease, arterial hypertension",test,5190,39,3,33,3
+26,I59 I60 I61,49,F,not reported,val,6075,82,1,81,0
+27,I62 I63 I64,58,M,Acute MI,test,6173,989,10,956,23
+28,I65 I66 I67,58,F,not reported,test,7976,1129,11,1113,5
+29,I68 I69,62,M,not reported,test,4812,332,3,328,1
+30,I70 I71,64,M,not reported,train,3335,161,161,0,0
+31,I72 I73,73,M,"Coronary artery disease, arterial hypertension, left ventricular hypertrophy",val,4260,496,40,456,0
+32,I74 I75,66,M,Earlier MI,val,4505,942,0,887,55

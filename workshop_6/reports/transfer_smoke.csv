@@ -1,0 +1,2 @@
+run,source,strategy,input,balance,n_patients,seed,train_patients,train_beats,trainable_params,best_epoch,val PR-AUC,threshold,source_threshold,test PR-AUC,test ROC-AUC,test sensitivity,test specificity,test PPV,detected S (%),detected V (%),MIT-BIH test PR-AUC,minutes
+w2_full_raw_sqrt_s42_smoke,w2,full,raw,sqrt,,42.0,14.0,4053.0,89809.0,1.0,0.8194703136266883,0.9745046496391296,0.7844418883323669,0.7659392098173624,0.8641880300784656,0.5773547378889047,0.9971332440690768,0.9605294256676908,0.0,70.10184705679268,0.8508093584411559,0.7578138907750448
