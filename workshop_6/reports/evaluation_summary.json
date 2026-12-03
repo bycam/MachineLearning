@@ -1,0 +1,13 @@
+{
+ "fine_tuned_run": "w2_full_filt_sqrt_s43",
+ "hybrid_base_run": "w5gan_zeroshot_raw_sqrt",
+ "hybrid_coefficients": {
+  "CNN logit": 2.155,
+  "prematurity": -2.987,
+  "RR next / RR prev": 1.843,
+  "RR prev": -0.656,
+  "RR next": -0.972
+ },
+ "test_patients": 12,
+ "test_hours": 14.0
+}

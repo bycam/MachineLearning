@@ -1,0 +1,21 @@
+model,group,values compared,sensitivity gap,lowest sensitivity,FPR gap (pp),highest FPR
+Zero-shot W2,sex,2,0.5307380002785439,M,2.0910069510896867,M
+Zero-shot W2,age group,3,0.2976110110287735,< 50,6.648877982384509,>= 65
+Zero-shot W2,diagnosis,5,0.7837162839373149,Acute MI,4.547286405158517,Earlier MI
+Zero-shot W2,signal quality,3,0.42671296994649466,noisy,2.533827531031933,medium
+Zero-shot W2,patient,11,0.9954613701264928,P15,10.993829165313414,P24
+Zero-shot W5-GAN,sex,2,0.46623603693317006,M,0.23739813613539076,M
+Zero-shot W5-GAN,age group,3,0.27599901246378716,< 50,0.8423076667354373,>= 65
+Zero-shot W5-GAN,diagnosis,5,0.7400437636761488,Transient ischemic attack,0.5776464266523375,Earlier MI
+Zero-shot W5-GAN,signal quality,3,0.5415849593459865,noisy,0.3349631526190613,medium
+Zero-shot W5-GAN,patient,11,0.994475138121547,P08,1.3478402078596947,P24
+Fine-tuned (best val),sex,2,0.5871156584636732,M,2.9638006705114854,M
+Fine-tuned (best val),age group,3,0.2893288225559444,< 50,2.7304121135564836,>= 65
+Fine-tuned (best val),diagnosis,5,0.9326944842677131,Transient ischemic attack,9.66824644549763,Transient ischemic attack
+Fine-tuned (best val),signal quality,3,0.17789501593156232,medium,0.5285324445907413,medium
+Fine-tuned (best val),patient,11,0.9931920551897393,P15,9.66824644549763,P08
+Hybrid CNN + RR (clinical knowledge),sex,2,0.23944374556263193,M,0.8819388468675982,F
+Hybrid CNN + RR (clinical knowledge),age group,3,0.17737975476941248,50-64,0.7297009581622425,< 50
+Hybrid CNN + RR (clinical knowledge),diagnosis,5,0.813953488372093,Acute MI,1.0537884699480276,CAD / hypertension
+Hybrid CNN + RR (clinical knowledge),signal quality,3,0.015790881975650595,noisy,0.795061293248857,clean
+Hybrid CNN + RR (clinical knowledge),patient,11,0.813953488372093,P27,2.2301825745320083,P16

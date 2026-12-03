@@ -98,7 +98,8 @@ def strategy_tables(runs):
     g = runs.groupby(keys)[metrics]
     summary = g.mean().round(4)
     summary.insert(0, "runs", g.size())
-    summary["test PR-AUC min"], summary["test PR-AUC max"] = g["test PR-AUC"].min(), g["test PR-AUC"].max()
+    g_pr = runs.groupby(keys)["test PR-AUC"]
+    summary["test PR-AUC min"], summary["test PR-AUC max"] = g_pr.min(), g_pr.max()
     summary.to_csv(REPORTS / "strategy_summary.csv")
     print("Transfer strategies and ablations (mean over seeds):")
     print(summary[["runs", "val PR-AUC", "test PR-AUC", "test PR-AUC min", "test PR-AUC max", "test sensitivity",
@@ -157,6 +158,41 @@ def fit_hybrid(base_run, data):
                     model[-1].coef_[0].round(3)))
     print(f"\nHybrid CNN + RR (base {base_run}), standardized coefficients: {coef}")
     return model.predict_proba(feats(p_va, m_va))[:, 1], model.predict_proba(feats(p_te, m_te))[:, 1], coef
+
+
+# ---------------------------------------------------------------- threshold analysis
+def threshold_sweep(models, y_te, meta_te):
+    """Sensitivity / specificity / PPV / NPV / alarms per hour over a grid of thresholds (INCART test)."""
+    hours = meta_te["record_id"].nunique() * 0.5
+    grid = [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995]
+    rows = []
+    for name, m in models.items():
+        if name.startswith("_"):
+            continue
+        for t in grid:
+            c = mm.clinical_metrics(y_te, m["test"], t, hours)
+            det = mm.per_class_detection(m["test"] >= t, meta_te["aami_class"])
+            rows.append({"model": name, "threshold": t, "sensitivity": c["sensitivity"],
+                         "specificity": c["specificity"], "PPV": c["PPV"], "NPV": c["NPV"],
+                         "false alarms / h": c["false alarms / h"], "detected S (%)": 100 * det["S"],
+                         "detected V (%)": 100 * det["V"]})
+    sweep = pd.DataFrame(rows)
+    sweep.to_csv(REPORTS / "threshold_sweep.csv", index=False)
+    print("\nThreshold analysis on the INCART test patients:")
+    print(sweep.round(3).to_string(index=False))
+    fig, axes = plt.subplots(1, len(models) - ("_runs" in models), figsize=(17, 3.8), sharey=True)
+    for ax, (name, d) in zip(axes, sweep.groupby("model", sort=False)):
+        ax.plot(d.threshold, d.sensitivity, "o-", ms=3, color="#d62728", label="sensitivity")
+        ax.plot(d.threshold, d.specificity, "o-", ms=3, color="#1f77b4", label="specificity")
+        ax.plot(d.threshold, d.PPV, "o-", ms=3, color="#555555", label="PPV")
+        ax.set_xscale("logit")
+        ax.set_title(name, fontsize=9)
+        ax.set_xlabel("decision threshold (logit scale)")
+        ax.grid(alpha=0.3)
+    axes[0].legend(fontsize=8, frameon=False)
+    fig.tight_layout()
+    fig.savefig(REPORTS / "threshold_sweep.png", dpi=200)
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- master table (W1-W6 on INCART)
@@ -419,6 +455,7 @@ def main():
         print("\nMIT-BIH test patients (source hospital), W2 model at its own threshold:")
         print(tm.round(3).to_string(index=False))
 
+    threshold_sweep(models, y_te, meta_te)
     models["_runs"] = list(runs["run"])
     master_table(models, data["raw"])
     models.pop("_runs")
