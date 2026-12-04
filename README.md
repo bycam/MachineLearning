@@ -1,9 +1,9 @@
-﻿# Machine Learning 2026-III â€” Team 6: ECG Heartbeat Anomaly Detection
+# Machine Learning 2026-III — Team 6: ECG Heartbeat Anomaly Detection
 
-Universidad Distrital Francisco JosÃ© de Caldas Â· Prof. Carlos A. Sierra
+Universidad Distrital Francisco José de Caldas · Prof. Carlos A. Sierra
 
-**Team:** Brayan Javier RamÃ­rez Mendoza (20222020139) Â· AndrÃ©s NicolÃ¡s Mendoza Silva (20222020152) Â·
-Juliana Camila RincÃ³n Rojas (20231020013)
+**Team:** Brayan Javier Ramírez Mendoza (20222020139) · Andrés Nicolás Mendoza Silva (20222020152) ·
+Juliana Camila Rincón Rojas (20231020013)
 
 We detect abnormal heartbeats (supraventricular S, ventricular V and fusion F, AAMI EC57 classes) in
 ambulatory ECGs. The model is trained on the MIT-BIH Arrhythmia Database with patient-grouped splits, and
@@ -19,8 +19,8 @@ in Workshop 6 it is transferred to a second hospital (St Petersburg INCART datab
 | 6 | Medical domain transfer and clinical integration | [workshop_6](workshop_6) | INCART: hybrid CNN + RR PR-AUC 0.947, Se 0.863, Sp 0.992 |
 | Final | Multi-agent distributed anomaly detection (Ward Monitor) | [final_project](final_project) | Learned coordinator: reward 0.088 / 0.093 (new patients / new hospital) |
 
-**Final report:** [workshop_6/group6_medical_final_report.pdf](workshop_6/group6_medical_final_report.pdf) Â·
-**Final tag:** `v1.0-medical-final`
+**Final project report:** [final_project/deliverables/group6_final_project.pdf](final_project/deliverables/group6_final_project.pdf) ·
+**Tags:** `v1.0-medical-final` (Workshop 6), `v1.0-final` (final project)
 
 **Datasets (PhysioNet):**
 - MIT-BIH Arrhythmia Database: https://physionet.org/content/mitdb/

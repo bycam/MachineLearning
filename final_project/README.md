@@ -1,7 +1,7 @@
-﻿# Final project â€” Ward Monitor: multi-agent distributed heartbeat anomaly detection
+# Final project — Ward Monitor: multi-agent distributed heartbeat anomaly detection
 
-**Team 6** Â· Machine Learning 2026-III Â· Universidad Distrital Francisco JosÃ© de Caldas
-Brayan Javier RamÃ­rez Mendoza (20222020139) Â· AndrÃ©s NicolÃ¡s Mendoza Silva (20222020152) Â· Juliana Camila RincÃ³n Rojas (20231020013)
+**Team 6** · Machine Learning 2026-III · Universidad Distrital Francisco José de Caldas
+Brayan Javier Ramírez Mendoza (20222020139) · Andrés Nicolás Mendoza Silva (20222020152) · Juliana Camila Rincón Rojas (20231020013)
 
 Deliverables (in `deliverables/`):
 1. [System Design Document](deliverables/group6_1_system_design_document.pdf)
@@ -24,7 +24,7 @@ on it:
 | Morphology detector | W2 ResNet1D logit + W4 VAE latent | alert / silent for each patient | DQN (numpy MLP 64-64) |
 | Rhythm detector | RR features: prematurity, RR ratio (W6) | alert / silent | DQN |
 | Novelty detector | W4 VAE anomaly score | alert / silent | DQN |
-| Coordinator | alerts, confidences, patient risk, nurse fatigue | which beats (at most B = 2 per step) reach the nurse | DQN, Î³ = 0.8, target network |
+| Coordinator | alerts, confidences, patient risk, nurse fatigue | which beats (at most B = 2 per step) reach the nurse | DQN, γ = 0.8, target network |
 | Learner | drift, precision, alert rate | none / recalibrate / ask labels / inject W5 GAN beats | DQN |
 
 Baselines from W1: fixed-threshold rules (any alert, majority vote) and a centralized random forest.
@@ -33,9 +33,9 @@ Baselines from W1: fixed-threshold rules (any alert, majority vote) and a centra
 
 | System | MIT-BIH test (new patients) | INCART test (new hospital) |
 |---|---:|---:|
-| W1 rules: any alert | 0.039 | âˆ’0.086 |
+| W1 rules: any alert | 0.039 | −0.086 |
 | W1 centralized random forest | 0.072 | 0.094 |
-| Full multi-agent system (3 seeds) | 0.042 (0.016â€“0.063) | âˆ’0.002 (âˆ’0.052â€“0.045) |
+| Full multi-agent system (3 seeds) | 0.042 (0.016–0.063) | −0.002 (−0.052–0.045) |
 | **Rule detectors + learned coordinator** | **0.088** | **0.093** |
 | Full system, adversarial training | 0.076 | 0.063 |
 
@@ -45,28 +45,28 @@ Emergent behaviour:
 - **Specialization.** The rhythm detector learns to ignore synthetic anomalies that have normal timing.
 - **Game theory.** With shared credit, the Nash equilibrium equals the team optimum (price of anarchy 0).
 
-See the report for the ablations, scalability (4â€“16 beds), robustness (rogue sensors, device shift, GAN edge
+See the report for the ablations, scalability (4–16 beds), robustness (rogue sensors, device shift, GAN edge
 cases) and limitations.
 
 ## Structure
 
 ```text
 final_project/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ build_observations.py   # step 1: W2/W4/W5 models -> per-beat observations (PyTorch, run once)
-â”‚   â”œâ”€â”€ nn.py                   # numpy MLP Q-network, Adam, replay buffer
-â”‚   â”œâ”€â”€ agents/                 # detector.py, coordinator.py, learner.py, heuristics.py (W1 baselines)
-â”‚   â”œâ”€â”€ environment/ward.py     # the monitoring ward (hospitals, device shift, GAN injection)
-â”‚   â”œâ”€â”€ system.py               # interaction loop, rewards, metrics
-â”‚   â”œâ”€â”€ train.py                # experiments: main, ablations, scalability, robustness
-â”‚   â”œâ”€â”€ evaluate.py             # held-out scenarios, emergent-behaviour indices, game theory
-â”‚   â”œâ”€â”€ report_figures.py       # figures of the report
-â”‚   â””â”€â”€ make_video.py           # demonstration video (needs ffmpeg)
-â”œâ”€â”€ data/                       # obs_mitbih.npz, obs_incart.npz, obs_gan.npz
-â”œâ”€â”€ runs/                       # training histories (history.csv) and configurations
-â”œâ”€â”€ checkpoints/                # trained agents (.npz)
-â”œâ”€â”€ reports/                    # evaluation tables (.csv) and figures (.png)
-â”œâ”€â”€ video/ Â· docs/ Â· deliverables/
+├── src/
+│   ├── build_observations.py   # step 1: W2/W4/W5 models -> per-beat observations (PyTorch, run once)
+│   ├── nn.py                   # numpy MLP Q-network, Adam, replay buffer
+│   ├── agents/                 # detector.py, coordinator.py, learner.py, heuristics.py (W1 baselines)
+│   ├── environment/ward.py     # the monitoring ward (hospitals, device shift, GAN injection)
+│   ├── system.py               # interaction loop, rewards, metrics
+│   ├── train.py                # experiments: main, ablations, scalability, robustness
+│   ├── evaluate.py             # held-out scenarios, emergent-behaviour indices, game theory
+│   ├── report_figures.py       # figures of the report
+│   └── make_video.py           # demonstration video (needs ffmpeg)
+├── data/                       # obs_mitbih.npz, obs_incart.npz, obs_gan.npz
+├── runs/                       # training histories (history.csv) and configurations
+├── checkpoints/                # trained agents (.npz)
+├── reports/                    # evaluation tables (.csv) and figures (.png)
+├── video/ · docs/ · deliverables/
 ```
 
 ## How to reproduce
