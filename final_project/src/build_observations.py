@@ -72,17 +72,17 @@ def save_hospital(name, data, cnn, vae, patient_col):
         logit, score, mu = perceive(cnn, vae, X)
         n = len(y)
         parts["split"].append(np.full(n, split))
-        parts["record"].append(meta["record_id"].astype(str).to_numpy())
-        parts["patient"].append(meta[patient_col].astype(str).to_numpy())
+        parts["record"].append(meta["record_id"].to_numpy().astype(str))
+        parts["patient"].append(meta[patient_col].to_numpy().astype(str))
         parts["sample"].append(meta["sample"].to_numpy().astype(np.int64))
-        parts["cls"].append(meta["aami_class"].astype(str).to_numpy())
+        parts["cls"].append(meta["aami_class"].to_numpy().astype(str))
         parts["label"].append(y.astype(np.int8))
         parts["logit"].append(logit.astype(np.float32))
         parts["vae_score"].append(score.astype(np.float32))
         parts["mu"].append(mu.astype(np.float16))
         for c in ["rr_prev", "rr_next", "prematurity", "age"]:
             parts[c].append(meta[c].to_numpy().astype(np.float32) if c in meta else np.full(n, np.nan, np.float32))
-        parts["sex"].append(meta["sex"].astype(str).to_numpy() if "sex" in meta else np.full(n, "?"))
+        parts["sex"].append(meta["sex"].to_numpy().astype(str) if "sex" in meta else np.full(n, "?"))
         p = 1 / (1 + np.exp(-logit))
         print(f"  {name} {split}: {n:,} beats, {meta['record_id'].nunique()} records | mean P(abnormal) "
               f"N {p[y == 0].mean():.3f} / abnormal {p[y == 1].mean():.3f} | VAE score N "

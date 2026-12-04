@@ -1,0 +1,30 @@
+{
+ "K": 8,
+ "B": 2,
+ "T": 600,
+ "episodes": 80,
+ "sensors": [
+  "morph",
+  "rhythm",
+  "novelty"
+ ],
+ "use_mu": true,
+ "hidden": [],
+ "reward": "team",
+ "learner": true,
+ "gan": true,
+ "coordinator": "learned",
+ "detectors": "learned",
+ "c_fp": 0.25,
+ "c_fn": 1.0,
+ "alpha": 0.02,
+ "kappa": 2.0,
+ "shift_prob": 0.6,
+ "gan_rate": 0.01,
+ "shift": 200,
+ "eps_frac": 0.5,
+ "lr": 0.001,
+ "gamma_c": 0.8,
+ "seed": 42,
+ "adversary": null
+}

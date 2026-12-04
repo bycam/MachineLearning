@@ -1,0 +1,3 @@
+equilibrium,morph threshold,prematurity threshold,team payoff,sensitivity,false alarms / patient-hour,price of anarchy (opt - worst Nash)
+social optimum (team reward),0.784,0.8,0.09177936204615611,0.9418604651162791,147.3921940847899,0.0
+Nash (credit sharing),0.784,0.8,0.09177936204615611,0.9418604651162791,147.3921940847899,0.0
